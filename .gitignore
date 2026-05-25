@@ -1,0 +1,70 @@
+# IDE plugin environments (CodeGeeX, etc.)
+
+.codegeex
+
+
+
+# dependencies
+
+node_modules
+
+
+
+# yarn
+
+.yarn/*
+
+!.yarn/patches
+
+!.yarn/plugins
+
+!.yarn/releases
+
+!.yarn/sdks
+
+!.yarn/versions
+
+
+
+# eslint
+
+.eslintcache
+
+
+
+# misc
+
+.DS_Store
+
+Thumbs.db
+
+
+
+# python
+
+**/__pycache__/
+
+**/*.pyc
+
+**/.venv/
+
+
+
+# IDE
+
+.vscode
+
+.idea
+
+
+
+# cli
+
+dist
+
+
+
+# app runtime
+
+packages/nextjs/.local-metadata/
+

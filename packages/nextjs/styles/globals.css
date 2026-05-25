@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes:
+    light,
+    dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  --color-primary: #10b981; /* Emerald 500 */
+  --color-primary-content: #ffffff;
+  --color-secondary: #0ea5e9; /* Sky 500 */
+  --color-secondary-content: #ffffff;
+  --color-accent: #f59e0b; /* Amber 500 */
+  --color-accent-content: #ffffff;
+  --color-neutral: #111827;
+  --color-neutral-content: #ffffff;
+  --color-base-100: #f0fdf4; /* Green 50 */
+  --color-base-200: #dcfce7; /* Green 100 */
+  --color-base-300: #bbf7d0; /* Green 200 */
+  --color-base-content: #064e3b; /* Emerald 900 */
+  --color-info: #0ea5e9;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  --color-primary: #34d399; /* Emerald 400 */
+  --color-primary-content: #022c22;
+  --color-secondary: #38bdf8; /* Sky 400 */
+  --color-secondary-content: #082f49;
+  --color-accent: #fbbf24; /* Amber 400 */
+  --color-accent-content: #451a03;
+  --color-neutral: #1f2937;
+  --color-neutral-content: #f9fafb;
+  --color-base-100: #022c22; /* Emerald 950 - Deep Green Base */
+  --color-base-200: #064e3b; /* Emerald 900 */
+  --color-base-300: #065f46; /* Emerald 800 */
+  --color-base-content: #ecfdf5; /* Emerald 50 */
+  --color-info: #38bdf8;
+  --color-success: #4ade80;
+  --color-warning: #fcd34d;
+  --color-error: #f87171;
+
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+}
+
+/* Global Styles */
+@layer base {
+  body {
+    min-height: 100vh;
+  }
+}
+
+/* Marquee keyframe for AlertBanner ticker */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Radar chart SVG fill/stroke — must be CSS, not SVG attributes (oklch() unsupported in SVG attrs) */
+.radar-area {
+  fill: color-mix(in oklch, var(--color-primary) 20%, transparent);
+  stroke: var(--color-primary);
+}
+.radar-dot {
+  fill: var(--color-primary);
+}
+
+/* Print styles — only used for the popup report window opened by /dna export */
+@media print {
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    margin: 15mm;
+    size: A4;
+  }
+}
+
+/* Advanced Dreamy Utilities */
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-md border border-white/10 shadow-xl;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  [data-theme='light'] .glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    @apply border-emerald-100/50;
+  }
+
+  .dreamy-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent font-extrabold;
+  }
+
+  .dreamy-bg {
+    @apply fixed inset-0 -z-10;
+    background: radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.15), transparent 50%),
+                radial-gradient(circle at 0% 50%, rgba(56, 189, 248, 0.1), transparent 50%),
+                radial-gradient(circle at 100% 50%, rgba(16, 185, 129, 0.1), transparent 50%);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-primary/20 rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/40;
+  }
+}

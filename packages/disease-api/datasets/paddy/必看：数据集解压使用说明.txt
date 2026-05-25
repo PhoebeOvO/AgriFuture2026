@@ -1,0 +1,30 @@
+解压密码下面网站中获取：
+https://hub.vovzoo.cn/40
+
+
+数据集说明
+
+将本数据集解压放入模型项目中，（一般在datasets文件夹下，视自己的模型而定）。
+本数据集适用于分类数据集。
+训练命令
+yolo detect train data=main/datasets/dataset/data.yaml model=yolov8n.yaml pretrained=yolov8n.pt epochs=200 batch=8 lr0=0.01 resume=True
+
+其中data=main/datasets/dataset/data.yaml 要指向你的数据集的yaml地址。这里要改
+
+训练细节请自行百度教程学习。
+
+
+数据集使用说明
+
+下载并解压数据集后，确保目录结构完整。可直接用于项目训练
+将数据集中的 `yaml`文件 中的路径替换为你的实际目录，即可训练模型完成检测。
+
+6715幅图像的水稻病害检测数据集
+主要分为三类：
+细菌性叶斑病，主要影响水稻等作物，表现为叶片上出现水状斑点；
+褐斑病，常见于水稻，表现为叶片上出现褐色斑点，影响光合作用；
+叶霉病，主要影响禾本科植物，表现为叶片上出现黑色霉斑。
+
+
+
+
